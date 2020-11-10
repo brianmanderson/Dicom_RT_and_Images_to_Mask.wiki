@@ -1,0 +1,1 @@
+A special thanks to Kareem Wahid for all his help improving the module!
