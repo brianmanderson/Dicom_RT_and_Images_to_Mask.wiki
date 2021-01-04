@@ -1,10 +1,8 @@
 ## Parameter List
 ### Below is a list of the parameters, along with a brief description, which can be input into the DicomReaderWriter
-1)	get_images_mask: Default (True) allows the user to read both DICOM image and RT structure files; it can be beneficial to set this argument to False when you only want to see what ROIs are present in the structure file;
-
 2)	require_all_contours: Default (True) is set to True if the user requires that all contours be present to create the image and arrays;
 
-3)	arg_max: Default (True) takes the arg_max of the mask created from the ROI contours. (Note: Using this argument can cause problems if structures overlap. For example, when pulling out liver and liver-disease contours, if you place the contour names in this order, [‘Liver’, ‘Disease’], with arg_max set at True, it will result in ‘Liver’ overriding ‘Disease’. In this case, writing [‘Disease’, ‘Liver’] is better, as this will make ‘Liver’ be equal to 2 and ‘Disease’ equal to 1.);
+3)	arg_max: Default (True) takes the arg_max of the mask created from the ROI contours. (Note: Using this argument can cause problems if structures overlap. For example, when pulling out liver and liver-disease contours, if you place the contour names in this order, [‘Liver’, ‘Disease’], with arg_max set at True, it will result in ‘Liver’ overriding ‘Disease’. In this case, writing [‘Disease’, ‘Liver’] is better, as this will make ‘Liver’ be equal to 2 and ‘Disease’ equal to 1);
 
 4)	Contour_Names: Default (None) provides a list of contour names, such as [‘Liver’], for the ROIs you would like to read from RT structures present within the images. (Please see note after ‘arg_max’ above regarding the order of contour names if ‘arg_max’ is set to True.);
 
@@ -19,12 +17,17 @@
 9)	create_new_RT: Default (True) saves memory by creating  a new RT with only predicted structures; when set to False, predictions will be added to 
 the existing RT structure;
 
-10)	desc: Default (‘’), short for ‘description’, anonymizes new .nii arrays as ‘Overall_Data_Description_X.nii.gz’ and 
-‘Overall_mask_Description_yX.nii.gz’, where X is an index iterated from 0 upwards;
+10)	description: Default (‘’), anonymizes new .nii arrays as ‘Overall_Data_Description_X.nii.gz’ and 
+‘Overall_mask_Description_yX.nii.gz’, where X is an iteration from 0 upwards;
 
-11)	iteration: Default (0) sets the iteration number as part of the anonymization process;
+11)	iteration: Default (0) sets the iteration number as part of the anonymization process, see description above
 
 12)	get_dose_output: Default (False) is a Boolean that collects dose information from dose structures; and
 
 13)	flip_axes: Default (False, False, False), a Tuple of size 3, allows the user to flip axes manually if data have been corrupted in the creation of 
 the DICOM files.
+
+14)	series_instances_dictionary: A dictionary which houses series instance UIDs and paths for image and mask creation
+
+15)	index: An index to reference the series_instance_dictionary, use set_index() to change
+
