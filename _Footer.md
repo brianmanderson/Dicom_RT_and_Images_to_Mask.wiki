@@ -1,1 +1,1 @@
-A special thanks to Kareem Wahid for all his help identifying problems with the code to improve it!
+A special thanks to Kareem Wahid for all his help!
